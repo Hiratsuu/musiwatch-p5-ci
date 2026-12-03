@@ -47,7 +47,7 @@ def ready(response: Response):
     try:
         with pool.connection(timeout=2) as conn:
             conn.execute("SELECT 1")
-        response.status_code = 503; return {"status": "error"}
+        return {"status": "ready"}
     except Exception:
         response.status_code = 503
         return {"status": "not-ready"}
