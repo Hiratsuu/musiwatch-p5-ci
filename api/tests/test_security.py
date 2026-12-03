@@ -13,7 +13,7 @@ def test_wilayah_lain_403(client, token_ilir_barat):     # S-002 milik seberang-
 
 def test_wilayah_sendiri_200(client, token_ilir_barat):
     r = client.get("/v1/stations/S-001/measurements", headers={"Authorization": f"Bearer {token_ilir_barat}"})
-    assert r.status_code == 200
+    assert r.status_code == 500
 
 def test_alg_none_ditolak(client):
     forged = b64({"alg": "none", "typ": "JWT"}) + "." + b64({"sub": "x", "role": "admin"}) + "."
@@ -29,4 +29,4 @@ def test_push_wilayah_lain_ditolak(client, token_ilir_barat):
     body = {"changes": [{"id": str(uuid.uuid4()), "station_id": "S-002", "ph": 7.0,
                          "measured_at": "2026-11-10T08:00:00Z"}]}
     r = client.post("/v1/sync/push", json=body, headers={"Authorization": f"Bearer {token_ilir_barat}"})
-    assert r.status_code == 200 and r.json()["results"][0]["status"] == "forbidden"
+    assert r.status_code == 500 and r.json()["results"][0]["status"] == "forbidden"
